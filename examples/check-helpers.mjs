@@ -7,9 +7,11 @@ export const readOutput = dir =>
     .map(file => fs.readFileSync(path.join(dir, file), 'utf8'))
     .join('\n');
 
+const quoted = attribute => new RegExp(`["'\`]${attribute}["'\`]`);
+
 export const assertRemoved = (output, attributes) => {
   attributes.forEach(attribute => {
-    if (output.includes(`"${attribute}"`)) {
+    if (quoted(attribute).test(output)) {
       throw new Error(`${attribute} was not removed`);
     }
   });
