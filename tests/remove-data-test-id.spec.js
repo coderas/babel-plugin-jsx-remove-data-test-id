@@ -68,6 +68,14 @@ const runTests = (label, transform) => {
         assert.equal(actual, expected);
       })
       
+      it('removes data-test-id properties from already compiled JSX calls', () => {
+        const code = 'jsx("p", {"data-test-id": "test-id", className: "text"});';
+        const expectedCode = 'jsx("p", {className: "text"});';
+        const actual = transform(code, { usePlugin: true });
+        const expected = transform(expectedCode);
+        assert.equal(actual, expected);
+      })
+
       it('does not remove properties that contain "data-test-id" in part only', () => {
         const code = '<p object={{"data-test-id-not": "test-id", nestedObj: {"data-test-id-not": "test-id"}}}></p>';
         const expectedCode = '<p object={{"data-test-id-not": "test-id", nestedObj:{"data-test-id-not": "test-id"}}}></p>';
@@ -173,6 +181,23 @@ babels.forEach(([label, babel]) => {
       const actual = transformTsx('<Select<Option> data-test-id="select" value={value} />', ['./src']);
       const expected = transformTsx('<Select<Option> value={value} />', []);
       assert.equal(actual, expected);
+    });
+  });
+});
+
+describe('babel 7 with the JSX transform', () => {
+  const transformJsx = (code, runtime, usePlugin) => babel7.transformSync(code, {
+    plugins: [
+      usePlugin && './src',
+      ['@babel/plugin-transform-react-jsx', { runtime }]
+    ].filter(Boolean)
+  }).code;
+
+  ['classic', 'automatic'].forEach(runtime => {
+    it(`removes data-test-id from elements and spread props with the ${runtime} runtime`, () => {
+      const code = 'const props = {"data-testid": "spread"}; <p {...props} data-test-id="x" className="y" />;';
+      const expectedCode = 'const props = {}; <p {...props} className="y" />;';
+      assert.equal(transformJsx(code, runtime, true), transformJsx(expectedCode, runtime, false));
     });
   });
 });
