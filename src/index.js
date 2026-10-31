@@ -27,14 +27,13 @@ const RemoveDataTestIds = (api, options) => {
 
   const visitor = {
     ObjectProperty: path => {
-      const isTestIdProperty = (key) => {
-        return attributeIdentifiers.find((attribute) => {
-          return t.isStringLiteral(key, { value: attribute })
-        });
-      };
-  
-      if (isTestIdProperty(path.node.key))
+      const isTestIdProperty = attributeIdentifiers.some(attribute =>
+        t.isStringLiteral(path.node.key, { value: attribute })
+      );
+
+      if (isTestIdProperty) {
         path.remove();
+      }
     },
     JSXAttribute: path => {
       const isTestIdAttribute = attributeIdentifiers.some(attribute =>
