@@ -137,7 +137,7 @@ npm install
 npm test
 ```
 
-`npm test` in each example compiles `src/` to `dist/` and checks the output.
+`npm test` in each example compiles the example sources to `dist/` and checks the output with [examples/check.mjs](examples/check.mjs). The `babel-7` and `commonjs-config` examples compile the sources of `basic`.
 
 ## Compatibility
 

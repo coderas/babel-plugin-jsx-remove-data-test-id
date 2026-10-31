@@ -4,7 +4,7 @@
   "description": "Remove the default data-test-id and data-testid attributes",
   "scripts": {
     "build": "babel src --out-dir dist",
-    "test": "npm run build && node check.js"
+    "test": "npm run build && node ../check.mjs dist --removed data-test-id,data-testid --kept className"
   },
   "devDependencies": {
     "@babel/cli": "^8.0.6",

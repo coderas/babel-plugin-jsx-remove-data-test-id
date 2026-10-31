@@ -3,8 +3,8 @@
   "private": true,
   "description": "Load the plugin with require() in a CommonJS Babel config",
   "scripts": {
-    "build": "babel src --out-dir dist",
-    "test": "npm run build && node check.js"
+    "build": "babel ../basic/src --out-dir dist",
+    "test": "npm run build && node ../check.mjs dist --removed data-test-id,data-testid --kept className"
   },
   "devDependencies": {
     "@babel/cli": "^8.0.6",
