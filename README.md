@@ -143,14 +143,14 @@ npm test
 
 | Plugin version | Babel | Node.js |
 |---|---|---|
-| 3.x | 7 and 8 | 22.12 or later |
+| 3.x | 7 and 8 | 22.13 or later |
 | 2.x | 6 and 7 | any |
 
 ## Upgrading to 3.0
 
 - **Babel 7 and Babel 8.** Babel 6 is not supported. If you use Babel 6, stay on 2.x.
-- **Node.js 22.12 or later.** CI tests Node.js 22, 24 and 26.
-- **The package is an ES module.** The entry moved from `lib/index.js` to `src/index.js`. If you load the plugin by its package name, nothing changes. A CommonJS Babel config can also pass `require('babel-plugin-jsx-remove-data-test-id')` to Babel, because Node.js 22.12 and later can `require()` an ES module. If you call the plugin function yourself from CommonJS, use `require(...).default`. If you import `babel-plugin-jsx-remove-data-test-id/lib/index.js` directly, use the package name instead.
+- **Node.js 22.13 or later.** CI tests Node.js 22.13.0, the latest 22, 24 and 26.
+- **The package is an ES module.** The entry moved from `lib/index.js` to `src/index.js`. If you load the plugin by its package name, nothing changes. A CommonJS Babel config can also pass `require('babel-plugin-jsx-remove-data-test-id')` to Babel, because Node.js 22.13 and later can `require()` an ES module without a warning. If you call the plugin function yourself from CommonJS, use `require(...).default`. If you import `babel-plugin-jsx-remove-data-test-id/lib/index.js` directly, use the package name instead.
 - **Invalid options fail earlier.** The plugin checks the `attributes` option when Babel loads it, so an invalid value fails for every file, not only for files that contain a matching attribute.
 - **TSX type arguments are kept.** In 2.x, `<Select<Option> data-test-id="x" />` became `<Select />`. In 3.x, it becomes `<Select<Option> />`.
 - The attributes that the plugin removes do not change.
